@@ -94,40 +94,40 @@ export default function ABTestingSimulator() {
   };
 
   return (
-    <section id="ab-playground" className="py-20 bg-slate-50 dark:bg-slate-900/20 border-t border-b border-slate-150 dark:border-slate-800">
+    <section id="ab-playground" className="py-20 bg-slate-50 dark:bg-slate-900/20 border-t border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="md:flex md:items-end md:justify-between mb-10">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between mb-10">
           <div className="space-y-2">
             <div className="text-xs font-mono text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-2">
               <Layers className="w-3.5 h-3.5" />
               <span>Interactive Utility Block</span>
             </div>
-            <h2 className="text-3xl font-display font-extrabold text-slate-850 dark:text-white">
+            <h2 className="text-3xl font-display font-extrabold text-slate-800 dark:text-white">
               Sami's Experimentation Playground
             </h2>
-            <p className="text-sm text-slate-505 dark:text-slate-400 max-w-2xl">
-              As a lead of 60+ experiments at SEEK, I evaluate features through strict stats. Test ideas below with real-time confidence calculations & significance models.
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+              As a lead of 60+ experiments at an APAC jobs marketplace, I evaluate features through strict stats. Test ideas below with real-time confidence calculations & significance models.
             </p>
           </div>
 
-          <div className="mt-4 md:mt-0 flex gap-2 overflow-x-auto pb-2 md:pb-0" id="ab-presets-group">
-            <span className="text-xs font-mono text-slate-400 dark:text-slate-500 self-center hidden sm:block mr-2">PRESETS:</span>
+          <div className="flex flex-wrap gap-2" id="ab-presets-group">
+            <span className="text-xs font-mono text-slate-400 dark:text-slate-500 self-center mr-1">PRESETS:</span>
             <button
               onClick={() => applyPreset("seek-recommendation")}
-              className="text-xs font-mono bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-805 hover:border-indigo-500 text-slate-700 dark:text-slate-305 py-1.5 px-3 rounded whitespace-nowrap transition-colors"
+              className="text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-300 py-1.5 px-3 rounded transition-colors"
             >
-              SEEK Recommend (+7.6% lift)
+              Job recommendations (+7.6% lift)
             </button>
             <button
               onClick={() => applyPreset("jobsdb-llm-search")}
-              className="text-xs font-mono bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-805 hover:border-indigo-500 text-slate-700 dark:text-slate-305 py-1.5 px-3 rounded whitespace-nowrap transition-colors"
+              className="text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-300 py-1.5 px-3 rounded transition-colors"
             >
               LLM Search Engine (+17.0% lift)
             </button>
             <button
               onClick={() => applyPreset("unification-test")}
-              className="text-xs font-mono bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-300 py-1.5 px-3 rounded whitespace-nowrap transition-colors"
+              className="text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-300 py-1.5 px-3 rounded transition-colors"
             >
               Inconclusive Unification
             </button>
@@ -136,16 +136,16 @@ export default function ABTestingSimulator() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Form Side */}
-          <div className="lg:col-span-5 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-805 rounded-xl p-6 space-y-6">
+          <div className="lg:col-span-5 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-6">
             <h3 className="font-display font-medium text-slate-800 dark:text-slate-100 text-sm tracking-wider uppercase border-b border-slate-100 dark:border-slate-800 pb-3">
               Configure Sample Cohorts
             </h3>
 
             {/* Control Form Block */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-slate-700 dark:text-slate-305 font-bold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-400"></span>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <span className="text-xs font-mono text-slate-700 dark:text-slate-300 font-bold flex items-center gap-1.5">
+                  <span className="w-2 h-2 shrink-0 rounded-full bg-slate-400"></span>
                   COHORT A: CONTROL (Baseline)
                 </span>
                 <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
@@ -157,7 +157,7 @@ export default function ABTestingSimulator() {
                 <div>
                   <div className="flex justify-between text-[11px] font-mono text-slate-400 dark:text-slate-500 mb-1">
                     <span>Sample Size (Visitors)</span>
-                    <span className="text-slate-705 dark:text-slate-300">{controlTraffic.toLocaleString()}</span>
+                    <span className="text-slate-700 dark:text-slate-300">{controlTraffic.toLocaleString()}</span>
                   </div>
                   <input
                     type="range"
@@ -171,14 +171,14 @@ export default function ABTestingSimulator() {
                       // Adjust conversions if they exceed new traffic
                       if (controlConversions > val) setControlConversions(val);
                     }}
-                    className="w-full h-1 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-650 dark:accent-indigo-500"
+                    className="w-full h-2 cursor-pointer accent-indigo-600 dark:accent-indigo-400"
                   />
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-[11px] font-mono text-slate-405 dark:text-slate-505 mb-1">
+                  <div className="flex justify-between text-[11px] font-mono text-slate-400 dark:text-slate-500 mb-1">
                     <span>Successful Conversions</span>
-                    <span className="text-slate-705 dark:text-slate-300">{controlConversions.toLocaleString()}</span>
+                    <span className="text-slate-700 dark:text-slate-300">{controlConversions.toLocaleString()}</span>
                   </div>
                   <input
                     type="range"
@@ -187,7 +187,7 @@ export default function ABTestingSimulator() {
                     step="1"
                     value={controlConversions}
                     onChange={(e) => setControlConversions(Number(e.target.value))}
-                    className="w-full h-1 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-650 dark:accent-indigo-500"
+                    className="w-full h-2 cursor-pointer accent-indigo-600 dark:accent-indigo-400"
                   />
                 </div>
               </div>
@@ -195,9 +195,9 @@ export default function ABTestingSimulator() {
 
             {/* Variant Form Block */}
             <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-indigo-505 dark:bg-indigo-400"></span>
+                  <span className="w-2 h-2 shrink-0 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
                   COHORT B: VARIANT (Product Feature)
                 </span>
                 <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
@@ -222,12 +222,12 @@ export default function ABTestingSimulator() {
                       setVariantTraffic(val);
                       if (variantConversions > val) setVariantConversions(val);
                     }}
-                    className="w-full h-1 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-600 dark:accent-indigo-400"
+                    className="w-full h-2 cursor-pointer accent-indigo-600 dark:accent-indigo-400"
                   />
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-[11px] font-mono text-slate-450 dark:text-slate-505 mb-1">
+                  <div className="flex justify-between text-[11px] font-mono text-slate-400 dark:text-slate-500 mb-1">
                     <span>Successful Conversions</span>
                     <span className="text-slate-700 dark:text-slate-300">{variantConversions.toLocaleString()}</span>
                   </div>
@@ -238,7 +238,7 @@ export default function ABTestingSimulator() {
                     step="1"
                     value={variantConversions}
                     onChange={(e) => setVariantConversions(Number(e.target.value))}
-                    className="w-full h-1 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-600 dark:accent-indigo-400"
+                    className="w-full h-2 cursor-pointer accent-indigo-600 dark:accent-indigo-400"
                   />
                 </div>
               </div>
@@ -246,15 +246,15 @@ export default function ABTestingSimulator() {
           </div>
 
           {/* Solution metrics Display (Visual Hierarchy) */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-6">
             {/* Visual Gauge of significance */}
             <div className={`p-6 border rounded-xl flex flex-col sm:flex-row items-center justify-between gap-6 transition-all duration-300 ${
               isSignificant
-                ? "bg-indigo-50/50 dark:bg-indigo-500/5 border-indigo-150 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-405"
-                : "bg-white dark:bg-slate-955 border-slate-200 dark:border-slate-805 text-slate-500 dark:text-slate-400"
+                ? "bg-indigo-50/50 dark:bg-indigo-500/5 border-indigo-100 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-400"
+                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400"
             }`}>
               <div className="space-y-2 text-center sm:text-left">
-                <span className="text-xs font-mono uppercase tracking-wider text-slate-400 dark:text-slate-505">Experiment Outcome</span>
+                <span className="text-xs font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500">Experiment Outcome</span>
                 <h4 className="text-2xl font-display font-extrabold text-slate-800 dark:text-white">
                   {isSignificant ? "Statistically Significant!" : "Inconclusive Outcome"}
                 </h4>
@@ -267,9 +267,9 @@ export default function ABTestingSimulator() {
 
               <div className="flex flex-col items-center justify-center shrink-0">
                 <div className={`w-24 h-24 rounded-full border-4 flex flex-col items-center justify-center font-display font-bold relative ${
-                  isSignificant ? "border-indigo-550 dark:border-indigo-400 text-indigo-700 dark:text-indigo-400" : "border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-505"
+                  isSignificant ? "border-indigo-500 dark:border-indigo-400 text-indigo-700 dark:text-indigo-400" : "border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500"
                 }`}>
-                  <span className="text-xs font-mono text-slate-400 dark:text-slate-505">Confidence</span>
+                  <span className="text-xs font-mono text-slate-400 dark:text-slate-500">Confidence</span>
                   <span className="text-lg">{confidence.toFixed(1)}%</span>
                 </div>
               </div>
@@ -277,39 +277,39 @@ export default function ABTestingSimulator() {
 
             {/* Metric Metrics Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-lg">
-                <div className="text-[10px] font-mono text-slate-400 dark:text-slate-505 uppercase">P-VALUE</div>
-                <div className="text-xl font-mono font-bold text-slate-805 dark:text-slate-202 mt-1">
+              <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+                <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase">P-VALUE</div>
+                <div className="text-xl font-mono font-bold text-slate-800 dark:text-slate-200 mt-1">
                   {pValue.toFixed(5)}
                 </div>
-                <span className="text-[9px] font-mono text-slate-505 dark:text-slate-400">
+                <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400">
                   {pValue < 0.05 ? "p < 0.05 (Target)" : "p >= 0.05"}
                 </span>
               </div>
 
-              <div className="p-4 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-lg">
-                <div className="text-[10px] font-mono text-slate-400 dark:text-slate-505 uppercase">RELATIVE LIFT</div>
-                <div className={`text-xl font-mono font-bold mt-1 ${relativeLift >= 0 ? "text-indigo-650 dark:text-indigo-400" : "text-slate-550 dark:text-slate-400"}`}>
+              <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+                <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase">RELATIVE LIFT</div>
+                <div className={`text-xl font-mono font-bold mt-1 ${relativeLift >= 0 ? "text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400"}`}>
                   {relativeLift > 0 ? "+" : ""}{relativeLift.toFixed(2)}%
                 </div>
-                <span className="text-[9px] font-mono text-slate-505 dark:text-slate-400">Variant over Control</span>
+                <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400">Variant over Control</span>
               </div>
 
-              <div className="p-4 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-lg">
-                <div className="text-[10px] font-mono text-slate-400 dark:text-slate-505 uppercase">STANDARD ERROR</div>
-                <div className="text-xl font-mono font-bold text-slate-805 dark:text-slate-202 mt-1">
+              <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+                <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase">STANDARD ERROR</div>
+                <div className="text-xl font-mono font-bold text-slate-800 dark:text-slate-200 mt-1">
                   {(100 * Math.sqrt(
                     (controlRate / 100 * (1 - controlRate / 100)) / controlTraffic +
                     (variantRate / 100 * (1 - variantRate / 100)) / variantTraffic
                   )).toFixed(4)}%
                 </div>
-                <span className="text-[9px] font-mono text-slate-505 dark:text-slate-400">Pooled standard dev</span>
+                <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400">Pooled standard dev</span>
               </div>
             </div>
 
             {/* Dynamic Comparison Distribution (Pure inline SVG) */}
-            <div className="p-4 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
-              <span className="text-xs font-mono text-slate-450 dark:text-slate-400 block font-semibold">Dynamic Normal Probability Density Distribution</span>
+            <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
+              <span className="text-xs font-mono text-slate-400 dark:text-slate-400 block font-semibold">Dynamic Normal Probability Density Distribution</span>
               <div className="h-28 w-full relative">
                 {/* Visualizer showing the overlap of bell curves using elegant SVG pathing */}
                 <svg viewBox="0 0 400 100" className="w-full h-full text-slate-400">
@@ -349,7 +349,7 @@ export default function ABTestingSimulator() {
                   <text x="240" y="55" fontSize="7" fill={isSignificant ? "#4f46e5" : "#94a3b8"} fontFamily="monospace" fontWeight="bold">Variant</text>
                 </svg>
               </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-slate-450 dark:text-slate-400">
+              <div className="flex justify-between items-center text-[10px] font-mono text-slate-400 dark:text-slate-400">
                 <span>← Fail (Control baseline)</span>
                 <span>Success Lift (Variant target) →</span>
               </div>
