@@ -20,7 +20,7 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
           <h2 className="text-3xl font-display font-extrabold text-slate-800 dark:text-white">
             Lead Experience & Milestones
           </h2>
-          <p className="text-sm text-slate-505 dark:text-slate-400 max-w-2xl">
+          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
             Sustained track record of building and managing analytics teams across the APAC region, delivering high-impact product solutions for multi-million user marketplaces.
           </p>
         </div>
@@ -41,10 +41,10 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
                 return (
                    <div
                     key={exp.id}
-                    className={`p-6 bg-white dark:bg-slate-955 border rounded-xl transition-all duration-300 ${
+                    className={`p-4 sm:p-6 border rounded-xl transition-all duration-300 ${
                       usesActiveSkill
-                        ? "border-indigo-500 shadow-md shadow-indigo-505/5 bg-indigo-50/50 dark:bg-indigo-500/[0.02]"
-                        : "border-slate-200 dark:border-slate-805"
+                        ? "border-indigo-500 shadow-md shadow-indigo-500/10 bg-indigo-50 dark:bg-slate-900"
+                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
                     } ${isDimmed ? "opacity-40" : "opacity-100"}`}
                     id={`experience-card-${exp.id}`}
                   >
@@ -53,15 +53,15 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
                         <h4 className="font-display font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                           {exp.role}
                         </h4>
-                        <p className="text-sm font-mono text-indigo-650 dark:text-indigo-400">{exp.company}</p>
+                        <p className="text-sm font-mono text-indigo-600 dark:text-indigo-400">{exp.company}</p>
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs font-mono text-slate-505 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-850 px-2 py-1 rounded">
+                      <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800 px-2 py-1 rounded">
                         <Calendar className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
                         <span>{exp.period}</span>
                       </div>
                     </div>
 
-                    <ul className="space-y-2 list-disc list-outside pl-4 text-sm text-slate-600 dark:text-slate-350 marker:text-indigo-500">
+                    <ul className="space-y-2 list-disc list-outside pl-4 text-sm text-slate-600 dark:text-slate-300 marker:text-indigo-500">
                       {exp.details.map((point, index) => (
                         <li key={index}>{point}</li>
                       ))}
@@ -104,11 +104,11 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
                 return (
                   <div
                     key={exp.id}
-                    className={`p-6 bg-white dark:bg-slate-955 border rounded-xl transition-all duration-300 relative ${
+                    className={`p-4 sm:p-6 border rounded-xl transition-all duration-300 relative ${
                       usesActiveSkill
-                        ? "border-indigo-500 shadow-md shadow-indigo-505/5 bg-indigo-50/50 dark:bg-indigo-500/[0.01]"
-                        : "border-slate-200 dark:border-slate-805"
-                    } ${isDimmed ? "opacity-30 scale-[0.99]" : "opacity-100"}`}
+                        ? "border-indigo-500 shadow-md shadow-indigo-500/10 bg-indigo-50 dark:bg-slate-900"
+                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                    } ${isDimmed ? "opacity-30" : "opacity-100"}`}
                     id={`experience-card-${exp.id}`}
                   >
                     {/* Hot label for current Principal position */}
@@ -127,26 +127,26 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
                           {exp.company} <span className="text-slate-500 font-normal">{exp.companySuffix}</span>
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs font-mono text-slate-505 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800">
+                      <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800">
                         <Calendar className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
                         <span>{exp.period}</span>
                       </div>
                     </div>
 
                     {exp.summaryBlock && (
-                      <p className="text-xs font-mono italic text-slate-505 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border-l-2 border-indigo-500 mb-4">
+                      <p className="text-xs font-mono italic text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border-l-2 border-indigo-500 mb-4">
                         {exp.summaryBlock}
                       </p>
                     )}
 
                     {/* Metrics Dashboard for current heavy role */}
                     {exp.metrics && (
-                      <div className="grid grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-150 dark:border-slate-805 mb-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-950/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800 mb-4">
                         {exp.metrics.map((metric) => (
-                          <div key={metric.label} className="text-center">
+                          <div key={metric.label} className="text-center sm:px-1">
                             <div className="text-base font-display font-black text-indigo-600 dark:text-indigo-400">{metric.label}</div>
-                            <div className="text-[10px] font-mono text-slate-700 dark:text-slate-200 tracking-tight font-semibold">{metric.value}</div>
-                            <div className="text-[8px] font-mono text-slate-400 dark:text-slate-550 leading-none mt-1 scale-95">{metric.desc}</div>
+                            <div className="text-[11px] font-mono text-slate-700 dark:text-slate-200 tracking-tight font-semibold">{metric.value}</div>
+                            <div className="text-[11px] sm:text-[10px] font-mono text-slate-500 dark:text-slate-400 leading-snug mt-1">{metric.desc}</div>
                           </div>
                         ))}
                       </div>
@@ -169,7 +169,7 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
                             className={`cursor-pointer px-2 py-0.5 rounded text-[10px] font-mono transition-all border ${
                               isSkillActive
                                 ? "bg-indigo-600 text-white font-bold border-indigo-500 shadow-xs"
-                                : "bg-slate-55 dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-indigo-650 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800"
+                                : "bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800"
                             }`}
                           >
                             {skill}
@@ -187,10 +187,10 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
           <div className="lg:col-span-4 space-y-6">
             
             {/* Education Board (Pareto 80/20 detail) */}
-            <div className="p-6 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-xl space-y-4 shadow-xs">
+            <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-4 shadow-xs">
               <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-900 pb-3">
                 <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <h3 className="font-display font-bold text-slate-805 dark:text-slate-300 text-xs tracking-wider uppercase">
+                <h3 className="font-display font-bold text-slate-800 dark:text-slate-300 text-xs tracking-wider uppercase">
                   EDUCATION
                 </h3>
               </div>
@@ -203,9 +203,9 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
                   <h4 className="text-sm font-display font-bold text-slate-800 dark:text-slate-200">
                     {PERSONAL_DETAILS.education.degree}
                   </h4>
-                  <p className="text-xs text-slate-505 dark:text-slate-400">{PERSONAL_DETAILS.education.school}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{PERSONAL_DETAILS.education.school}</p>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400 dark:text-slate-505">
+                <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400 dark:text-slate-500">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{PERSONAL_DETAILS.education.period}</span>
                 </div>
@@ -213,7 +213,7 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
             </div>
 
             {/* Certifications Card */}
-            <div className="p-6 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3 shadow-xs">
+            <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3 shadow-xs">
               <h3 className="font-display font-bold text-slate-400 text-xs tracking-wider uppercase border-b border-slate-100 dark:border-slate-900 pb-2">
                 ACCREDITATION
               </h3>
@@ -225,7 +225,7 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
             </div>
 
             {/* Languages Card */}
-            <div className="p-6 bg-white dark:bg-slate-955 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3 shadow-xs">
+            <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3 shadow-xs">
               <h3 className="font-display font-bold text-slate-400 text-xs tracking-wider uppercase border-b border-slate-100 dark:border-slate-900 pb-2">
                 LANGUAGES
               </h3>
@@ -233,7 +233,7 @@ export default function ExperienceSection({ selectedSkill, onSkillClick }) {
               <div className="space-y-2">
                 {PERSONAL_DETAILS.languages.map((lang) => (
                   <div key={lang} className="flex justify-between items-center text-xs font-mono">
-                    <span className="text-slate-550 dark:text-slate-400">{lang.split(" ")[0]}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{lang.split(" ")[0]}</span>
                     <span className="text-indigo-600 dark:text-indigo-400 font-bold">{lang.split(" ")[1] || "Native"}</span>
                   </div>
                 ))}

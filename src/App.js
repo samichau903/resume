@@ -228,12 +228,12 @@ export default function App() {
         <PapersSection />
 
         {/* Contact CTA segment */}
-        <section className="py-20 bg-slate-100/50 dark:bg-slate-950 border-t border-slate-150 dark:border-slate-900" id="contact">
+        <section className="py-20 bg-slate-100/50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900" id="contact">
           <div className="max-w-4xl mx-auto px-4 text-center space-y-6">
             <h3 className="font-display font-black text-2xl text-slate-800 dark:text-white">
               Let's Discuss Insights & Solutions
             </h3>
-            <p className="text-slate-505 dark:text-slate-400 text-sm max-w-lg mx-auto">
+            <p className="text-slate-500 dark:text-slate-400 text-sm max-w-lg mx-auto">
               Open to regional and global consulting, program telemetry auditing, split testing mentoring, and strategic business collaborations.
             </p>
 

@@ -43,35 +43,35 @@ export default function Header({ darkMode, setDarkMode, printMode, setPrintMode 
         printMode
           ? "hidden"
           : scrolled
-          ? "bg-white/90 dark:bg-slate-955/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/30 shadow-xs py-3"
+          ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/30 shadow-xs py-3"
           : "bg-transparent py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           {/* Logo & Headline */}
-          <div className="flex flex-col">
+          <div className="flex flex-col min-w-0">
             <a
               href="#spotlight"
               onClick={(e) => handleScrollClick(e, "#spotlight")}
-              className="text-lg font-display font-bold tracking-tight text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              className="truncate text-base sm:text-lg font-display font-bold tracking-tight text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               id="header-logo-lnk"
             >
               {PERSONAL_DETAILS.name}
             </a>
-            <span className="text-xs font-mono text-indigo-650 dark:text-indigo-400 tracking-wider">
+            <span className="truncate text-[11px] sm:text-xs font-mono text-indigo-600 dark:text-indigo-400 tracking-wider">
               {PERSONAL_DETAILS.title}
             </span>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1" id="desktop-nav-menu">
+          {/* Desktop Navigation — hidden until the row actually fits */}
+          <nav className="hidden xl:flex items-center space-x-1" id="desktop-nav-menu">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleScrollClick(e, item.href)}
-                className="px-4 py-2 text-sm font-sans font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors rounded-md"
+                className="px-3 py-2 text-sm font-sans font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors rounded-md"
                 id={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 {item.label}
@@ -80,12 +80,12 @@ export default function Header({ darkMode, setDarkMode, printMode, setPrintMode 
           </nav>
 
           {/* Action Tools */}
-          <div className="hidden md:flex items-center space-x-3">
+          <div className="hidden xl:flex items-center space-x-3">
             {/* Dark Mode Toggle */}
             <button
               id="header-theme-toggle"
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2 text-slate-650 dark:text-slate-300 hover:text-indigo-650 dark:hover:text-indigo-300 hover:bg-slate-100 dark:hover:bg-slate-800/40 rounded-full transition-all border border-slate-200 dark:border-slate-800"
+              className="p-2 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-slate-100 dark:hover:bg-slate-800/40 rounded-full transition-all border border-slate-200 dark:border-slate-800"
               aria-label="Toggle Theme"
               title="Toggle Theme"
             >
@@ -98,8 +98,8 @@ export default function Header({ darkMode, setDarkMode, printMode, setPrintMode 
               onClick={() => setPrintMode(!printMode)}
               className={`flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-medium rounded border transition-all ${
                 printMode
-                  ? "bg-indigo-600 border-indigo-505 text-white"
-                  : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:text-indigo-605 dark:hover:text-indigo-350 text-slate-600 dark:text-slate-300"
+                  ? "bg-indigo-600 border-indigo-500 text-white"
+                  : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 text-slate-600 dark:text-slate-300"
               }`}
               title="Convert to Standard Print View"
             >
@@ -109,11 +109,11 @@ export default function Header({ darkMode, setDarkMode, printMode, setPrintMode 
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex shrink-0 items-center gap-2 xl:hidden">
             <button
               id="mobile-theme-btn"
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2 text-slate-605 dark:text-slate-305 hover:text-indigo-600 dark:hover:text-indigo-450 rounded-full border border-slate-200 dark:border-slate-800"
+              className="p-2 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-full border border-slate-200 dark:border-slate-800"
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -131,7 +131,7 @@ export default function Header({ darkMode, setDarkMode, printMode, setPrintMode 
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 animate-in fade-in slide-in-from-top-4 duration-200" id="mobile-nav-panel">
+        <div className="xl:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800" id="mobile-nav-panel">
           <div className="px-4 pt-3 pb-6 space-y-2">
             {navItems.map((item) => (
               <a
